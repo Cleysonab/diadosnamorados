@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia dos Namorados - Um Convite Irresistível</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff4757;
+            --primary-dark: #e84118;
+            --success: #2ed573;
+            --danger: #ff4757;
+            --secondary: #2f3542;
+            --bg-grad: linear-gradient(135deg, #f7d794 0%, #ff5252 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --font-title: 'Fredoka', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+        }
+
+        body {
+            background: var(--bg-grad);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Elementos Flutuantes de Fundo */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+        }
+
+        /* Container Principal */
+        .container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px 30px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hidden { display: none !important; }
+
+        h1 {
+            font-family: var(--font-title);
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 28px;
+            line-height: 1.2;
+        }
+
+        p {
+            color: #57606f;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 17px;
+        }
+
+        .poetic-text {
+            font-style: italic;
+            color: #4b4b4b;
+            background: rgba(255, 71, 87, 0.08);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            font-size: 16px;
+        }
+
+        /* Botões */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            width: 100%;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: var(--primary-dark);
+            box-shadow: 0 8px 25px rgba(232, 65, 24, 0.5);
+        }
+
+        .btn-success { background: #2ed573; box-shadow: 0 6px 20px rgba(46, 213, 115, 0.4); }
+        .btn-success:hover { background: #26af5f; box-shadow: 0 8px 25px rgba(38, 175, 95, 0.5); }
+
+        .btn-danger { background: #ff4757; box-shadow: 0 6px 20px rgba(255, 71, 87, 0.3); }
+        .btn-danger:hover { background: #ff2a3b; }
+
+        .btn-calendar { background: #1e90ff; box-shadow: 0 6px 20px rgba(30, 144, 255, 0.3); margin-top: 15px; }
+        .btn-calendar:hover { background: #0072e3; }
+
+        /* Opções de Respostas do Quiz */
+        .options-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+
+        .option-card {
+            background: #ffffff;
+            border: 2.5px solid #f1f2f6;
+            padding: 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: #fff5f5;
+            transform: translateX(5px);
+        }
+
+        .option-text { font-size: 16px; font-weight: 600; color: var(--secondary); }
+
+        /* Barra de Progresso */
+        .progress-bar-container { background: #f1f2f6; border-radius: 10px; height: 10px; width: 100%; margin-bottom: 30px; overflow: hidden; }
+        .progress-bar { background: var(--primary); height: 100%; width: 0%; transition: width 0.4s ease; }
+
+        .heart-pulse { font-size: 65px; color: var(--primary); margin-bottom: 20px; animation: pulse 1.2s infinite; display: inline-block; }
+        @keyframes pulse { 0%, 28%, 70% { transform: scale(1); } 14% { transform: scale(1.15); } 42% { transform: scale(1.2); } }
+
+        .loader { border: 5px solid #f3f3f3; border-top: 5px solid var(--primary); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* PAINEL ADMIN */
+        .input-group { margin: 20px 0; text-align: left; }
+        .styled-input { width: 100%; padding: 15px; border: 2px solid #ced6e0; border-radius: 12px; font-size: 16px; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px dashed #f1f2f6; padding-bottom: 15px; }
+        .responses-list { max-height: 400px; overflow-y: auto; text-align: left; display: flex; flex-direction: column; gap: 15px; }
+        .response-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; }
+        .destination-highlight { background: #ffe3e3; color: #d63031; padding: 8px 12px; border-radius: 8px; font-weight: bold; margin-top: 10px; display: inline-block; }
+        .back-to-game { position: absolute; top: 15px; right: 15px; font-size: 18px; color: #a4b0be; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements">
+        <i class="fa-solid fa-heart floating-heart" style="top: 15%; left: 10%; font-size: 24px; animation-delay: 0s;"></i>
+        <i class="fa-solid fa-heart floating-heart" style="top: 75%; left: 80%; font-size: 32px; animation-delay: 2s;"></i>
+    </div>
+
+    <div id="screen-intro" class="container">
+        <div class="back-to-game" title="Painel do Admin" onclick="goToLogin()"><i class="fa-solid fa-gear"></i></div>
+        <div class="heart-pulse"><i class="fa-solid fa-heart"></i></div>
+        <h1>Oi Linda!!! 😍</h1>
+        
+        <p>Que bom que você leu o QR Code! Este é o seu convite oficial para passarmos a noite do <strong>dia 12/06 às 20h00</strong> juntos. É muito importante que você responda hoje mesmo para eu conseguir confirmar as nossas reservas, combinado?</p>
+        
+        <div class="poetic-text">
+            "Não consigo tirar da cabeça a memória do seu olhar focado, o desenho do seu sorriso e aquele seu cheiro que me deixa louco toda vez que você chega perto... E se você aceitar esse convite, eu prometo que quando a gente voltar para casa, vou te chupar todinha do jeito que você merece." 🔥😏
+        </div>
+
+        <p style="font-weight: bold; color: var(--secondary);">E aí, o que me diz?</p>
+        
+        <button class="btn btn-success" onclick="actionConfirmar()">Sim, eu vou! 💖</button>
+        <button class="btn btn-danger" onclick="actionRecusar()">Não vou poder ir... 💔</button>
+    </div>
+
+    <div id="screen-quiz" class="container hidden">
+        <div class="progress-bar-container"><div class="progress-bar" id="quiz-progress"></div></div>
+        <h1 id="question-number" style="font-size: 18px; color: var(--primary); margin-bottom: 5px;">Pergunta 1 de 5</h1>
+        <h2 id="question-text" style="font-family: var(--font-title); color: var(--secondary); margin-bottom: 25px; font-size: 22px;">Texto</h2>
+        <div class="options-grid" id="options-container"></div>
+    </div>
+
+    <div id="screen-saving" class="container hidden">
+        <div class="loader"></div>
+        <h1>Processando resposta...</h1>
+    </div>
+
+    <div id="screen-success" class="container hidden">
+        <div class="heart-pulse" style="color: #2ed573;"><i class="fa-solid fa-circle-check"></i></div>
+        <h1>Presença Confirmada!</h1>
+        <p>Suas respostas foram salvas com sucesso e a reserva já está pré-esquentada. Eu já sei qual destino secreto venceu de acordo com o seu gosto! 😏</p>
+        <p>Apenas guarde o segredo, prepare o look e espere pelo dia 12!</p>
+        <button class="btn btn-calendar" onclick="addToCalendar()">Adicionar à minha Agenda 📅</button>
+    </div>
+
+    <div id="screen-rejected" class="container hidden">
+        <div class="heart-pulse" style="color: #ff4757;"><i class="fa-solid fa-heart-crack"></i></div>
+        <h1>Resposta Registrada</h1>
+        <p>Que pena... A reserva foi cancelada e o convite foi encerrado. Quem sabe em uma próxima oportunidade! 😢</p>
+    </div>
+
+    <div id="screen-locked" class="container hidden">
+        <div class="heart-pulse" style="color: #1e90ff;"><i class="fa-solid fa-lock"></i></div>
+        <h1>Você já respondeu!</h1>
+        <p>Sua resposta original já foi enviada ao banco de dados e não pode mais ser alterada. O mistério está guardado! 😉</p>
+    </div>
+
+    <div id="screen-admin-login" class="container hidden">
+        <div class="back-to-game" onclick="showScreen('screen-intro')"><i class="fa-solid fa-house"></i></div>
+        <h1>Acesso Restrito</h1>
+        <input type="password" id="admin-password" class="styled-input" placeholder="Senha">
+        <p id="error-message" style="color: var(--primary); font-weight: bold; margin-top: 10px;" class="hidden">Senha incorreta!</p>
+        <button class="btn" style="margin-top:15px;" onclick="checkPassword()">Entrar</button>
+    </div>
+
+    <div id="screen-admin-panel" class="container hidden" style="max-width: 650px;">
+        <div class="admin-header">
+            <h2>Respostas Recebidas</h2>
+            <button class="btn" style="width:auto; padding:5px 15px; font-size:14px;" onclick="showScreen('screen-intro')">Sair</button>
+        </div>
+        <div class="responses-list" id="responses-container"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDNVsR2YIaSOOMyMKG7_R6Z-SjH-_z8vYc",
+            authDomain: "jogo-82ddd.firebaseapp.com",
+            projectId: "jogo-82ddd",
+            storageBucket: "jogo-82ddd.firebasestorage.app",
+            messagingSenderId: "276319546931",
+            appId: "1:276319546931:web:35c96d14677c26002bfd46"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        const questions = [
+            { title: "Como seria o clima ideal para começarmos a nossa noite?", options: [{ text: "Um ambiente bem romântico, aconchegante e música suave de fundo.", type: "A" }, { text: "Um lugar temático, imersivo, com novidades e cheio de mistérios.", type: "B" }] },
+            { title: "Se você tivesse que escolher a melhor comida do mundo agora:", options: [{ text: "Uma parmegiana quentinha, queijo derretendo, arroz e fritas.", type: "A" }, { text: "Um hambúrguer artesanal monstruoso, cheddar escorrendo.", type: "B" }] },
+            { title: "Que tipo de foto ideal você gostaria de tirar para postarmos juntos?", options: [{ text: "Uma foto fofa e elegante com luz suave e aconchegante.", type: "A" }, { text: "Uma foto divertida em cenários instagramáveis e diferentões.", type: "B" }] },
+            { title: "Para adoçar o nosso encontro de Dia dos Namorados:", options: [{ text: "Uma sobremesa clássica bem apresentada ou um bom fondue.", type: "A" }, { text: "Um milkshake gigante de encher os olhos.", type: "B" }] },
+            { title: "Se fôssemos assistir a um filme logo depois do jantar:", options: [{ text: "Um filme de romance leve ou comédia romântica para dar risada.", type: "A" }, { text: "Um suspense tenso ou terror clássico para tomarmos sustos juntos.", type: "B" }] }
+        ];
+
+        let currentQuestionIndex = 0;
+        let scoreA = 0;
+        let scoreB = 0;
+        let answersHistory = [];
+
+        // Verifica no carregamento local se ela já respondeu para travar o dispositivo
+        window.onload = function() {
+            if (localStorage.getItem('convite_respondido') === 'true') {
+                showScreen('screen-locked');
+            }
+        }
+
+        window.showScreen = function(id) {
+            ['screen-intro', 'screen-quiz', 'screen-saving', 'screen-success', 'screen-rejected', 'screen-locked', 'screen-admin-login', 'screen-admin-panel'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        window.actionConfirmar = function() {
+            showScreen('screen-quiz');
+            loadQuestion();
+        }
+
+        window.actionRecusar = function() {
+            showScreen('screen-saving');
+            const dbRef = ref(database, 'respostas_namorados');
+            push(dbRef, {
+                data_hora: new Date().toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo"}),
+                status: "Recusou o convite 😢"
+            }).then(() => {
+                localStorage.setItem('convite_respondido', 'true');
+                showScreen('screen-rejected');
+            });
+        }
+
+        window.addToCalendar = function() {
+            // Cria evento direto para o Google Calendar no dia 12/06/2026 das 20h às 23h com o título personalizado
+            const gCalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Encontro+com+meu+preto+gostoso+%E2%9D%A4%EF%B8%8F&dates=20260612T230000Z/20260613T020000Z&details=Prepare-se+para+uma+noite+surpresa+incr%C3%ADvel!+%F0%9F%94%A5%F0%9F%98%8F";
+            window.open(gCalUrl, '_blank');
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('quiz-progress').style.width = `${(currentQuestionIndex / questions.length) * 100}%`;
+            document.getElementById('question-number').innerText = `Pergunta ${currentQuestionIndex + 1} de ${questions.length}`;
+            document.getElementById('question-text').innerText = q.title;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.innerHTML = `<div class="option-text">${opt.text}</div>`;
+                card.onclick = () => {
+                    if (opt.type === "A") scoreA++;
+                    if (opt.type === "B") scoreB++;
+                    answersHistory.push({ pergunta: q.title, resposta: opt.text });
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < questions.length) loadQuestion(); else saveFinal();
+                };
+                container.appendChild(card);
+            });
+        }
+
+        function saveFinal() {
+            showScreen('screen-saving');
+            const destino = scoreA > scoreB ? "Casa do Parmegiana Osasco" : "Dead Burger (Hambugueria de Terror)";
+            const dbRef = ref(database, 'respostas_namorados');
+            push(dbRef, {
+                data_hora: new Date().toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo"}),
+                status: "Confirmou presença! 🔥",
+                destino_final: destino,
+                respostas_detalhadas: answersHistory
+            }).then(() => {
+                localStorage.setItem('convite_respondido', 'true');
+                showScreen('screen-success');
+            });
+        }
+
+        window.goToLogin = function() { 
+            document.getElementById('admin-password').value = '';
+            document.getElementById('error-message').classList.add('hidden');
+            showScreen('screen-admin-login'); 
+        }
+        
+        window.checkPassword = function() {
+            if (document.getElementById('admin-password').value === '1206') {
+                showScreen('screen-admin-panel');
+                onValue(ref(database, 'respostas_namorados'), (snap) => {
+                    const c = document.getElementById('responses-container');
+                    c.innerHTML = '';
+                    const data = snap.val();
+                    if (!data) { c.innerHTML = '<p>Nenhuma resposta.</p>'; return; }
+                    Object.values(data).reverse().forEach(v => {
+                        const card = document.createElement('div');
+                        card.className = 'response-card';
+                        let details = '';
+                        if (v.respostas_detalhadas) {
+                            v.respostas_detalhadas.forEach(r => details += `<p style="font-size:13px; margin-top:4px;">• ${r.resposta}</p>`);
+                        }
+                        card.innerHTML = `
+                            <p style="font-size:12px; color:#aaa;">${v.data_hora}</p>
+                            <p><strong>Status:</strong> ${v.status}</p>
+                            ${v.destino_final ? `<div class="destination-highlight">${v.destino_final}</div>` : ''}
+                            ${details}
+                        `;
+                        c.appendChild(card);
+                    });
+                });
+            } else { 
+                document.getElementById('error-message').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
